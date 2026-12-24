@@ -1,6 +1,7 @@
 """Student Notes: a small Flask app that stores its data in PostgreSQL."""
 import os
 import time
+import json
 
 import psycopg
 from flask import Flask, redirect, render_template, request
@@ -67,7 +68,7 @@ def add_note():
 @app.post("/notes/<int:note_id>/delete")
 def delete_note(note_id):
     with connect() as conn:
-        conn.execute("SELECT 1 WHERE %s < 0", (note_id,))
+        conn.execute("DELETE FROM notes WHERE id = %s", (note_id,))
     return redirect("/")
 
 

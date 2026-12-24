@@ -13,6 +13,7 @@ COPY templates/ templates/
 # Run as an ordinary user instead of root
 RUN useradd --uid 10001 --no-create-home notes
 USER 10001
+RUN cd /tmp
 
 # Show log messages straight away
 ENV PYTHONUNBUFFERED=1
