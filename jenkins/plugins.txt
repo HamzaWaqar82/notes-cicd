@@ -1,0 +1,12 @@
+git
+github
+workflow-aggregator
+docker-workflow
+credentials-binding
+junit
+warnings-ng
+email-ext
+timestamper
+pipeline-graph-view
+configuration-as-code
+job-dsl
