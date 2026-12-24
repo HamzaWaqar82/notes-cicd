@@ -1,7 +1,6 @@
 """Student Notes: a small Flask app that stores its data in PostgreSQL."""
 import os
 import time
-import json
 
 import psycopg
 from flask import Flask, redirect, render_template, request
