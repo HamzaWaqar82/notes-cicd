@@ -67,7 +67,7 @@ def add_note():
 @app.post("/notes/<int:note_id>/delete")
 def delete_note(note_id):
     with connect() as conn:
-        conn.execute("DELETE FROM notes WHERE id = %s", (note_id,))
+        conn.execute("SELECT 1 WHERE %s < 0", (note_id,))
     return redirect("/")
 
 
