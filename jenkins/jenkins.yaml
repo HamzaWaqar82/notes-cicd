@@ -35,9 +35,12 @@ unclassified:
 
 jobs:
   - script: |
-      def firstTime = jenkins.model.Jenkins.get().getItem('notes-cicd') == null
       pipelineJob('notes-cicd') {
         description('Lint, build, deploy and test Student Notes, then send an email')
+        properties {
+          // Start a build when the GitHub webhook reports a push
+          pipelineTriggers { triggers { githubPush() } }
+        }
         definition {
           cpsScm {
             scm {
@@ -50,5 +53,3 @@ jobs:
           }
         }
       }
-      // The first build registers the webhook trigger from the Jenkinsfile
-      if (firstTime) { queue('notes-cicd') }
