@@ -163,9 +163,10 @@ pipeline {
                 attachmentsPattern: 'reports/selenium/report.xml'
             )
 
-            // Keep only the newest image of each kind, to save disk space
+            // Save disk space: once this build has made a new image, remove the older ones
             sh '''
                 for image in $WEB_IMAGE $TEST_IMAGE; do
+                    docker image inspect "$image:$BUILD_NUMBER" >/dev/null 2>&1 || continue
                     docker images "$image" --format '{{.Repository}}:{{.Tag}}' \
                         | grep -v ":$BUILD_NUMBER$" | xargs -r docker rmi || true
                 done
